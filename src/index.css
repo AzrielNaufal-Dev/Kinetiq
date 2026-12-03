@@ -1,1 +1,50 @@
 @import "tailwindcss";
+
+@theme {
+  /* Background */
+  --bg-primary: #0F1424;
+  --bg-sidebar: #151D33;
+  --bg-card: #1B2540;
+  --bg-card-hover: #222E4B;
+  --bg-input: #202B46;
+
+  /* Border */
+  --border-color: #2B3857;
+
+  /* Text */
+  --text-primary: #F1F5F9;
+  --text-secondary: #A5B4CF;
+  --text-muted: #71809F;
+
+  /* Accent */
+  --primary: #3B6DF6;
+  --purple: #8057F5;
+
+  /* Status */
+  --success: #22C58B;
+  --warning: #F59E0B;
+  --danger: #F0445E;
+  --info: #22C5DD;
+
+  /* Priority backgrounds */
+  --priority-high-bg: #4B2433;
+  --priority-medium-bg: #49371F;
+  --priority-low-bg: #193E38;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Typography */
+  --font-main: 'Inter', sans-serif;
+}
