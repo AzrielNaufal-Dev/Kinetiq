@@ -1,0 +1,88 @@
+import { Home, ListTodo, Sun } from "lucide-react";
+import logo from "../assets/Kinetiq_logo.png";
+
+export default function Sidebar() {
+  const navItems = [
+    { label: "Dashboard", icon: Home, active: true },
+    { label: "Tasks", icon: ListTodo, active: false },
+  ];
+
+  return (
+    <>
+      <aside className="relative hidden min-h-screen overflow-hidden border-r border-border/70 bg-sidebar lg:flex lg:flex-col lg:p-4 xl:p-5">
+        <div className="relative z-10 flex h-14 items-center justify-center gap-3 xl:justify-start">
+          <img src={logo} alt="Kinetiq" className="h-10 w-10 shrink-0 rounded-lg object-contain scale-[400%]" />
+          <div className="hidden min-w-0 xl:block">
+            <p className="whitespace-nowrap text-lg font-bold leading-tight">inetiq</p>
+            <p className="mt-1 whitespace-nowrap text-[10px] leading-none text-text-secondary">Plan · Focus · Achieve</p>
+          </div>
+        </div>
+
+        <nav className="relative z-10 mt-8 space-y-2" aria-label="Primary navigation">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.label}
+                className={`flex h-12 w-35 items-center justify-center rounded-lg text-sm transition-all duration-300 cursor-pointer hover:bg-surface-hover xl:justify-start xl:px-3 ${
+                  item.active ? "bg-primary text-white" : "text-text-secondary"
+                }`}
+              >
+                <Icon size={18} />
+                <span className="hidden xl:ml-3 xl:block">{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="relative z-10 mt-auto">
+          <div className="flex h-12 items-center justify-center rounded-lg border border-border/50 text-sm text-text-secondary transition-all duration-300 hover:bg-surface-hover xl:justify-between xl:px-3">
+            <div className="flex items-center gap-2">
+              <Sun size={17} className="text-text-secondary" />
+              <span className="hidden xl:inline">Light Mode</span>
+            </div>
+            <div className="hidden h-5 w-9 rounded-full bg-border p-1 xl:block">
+              <span className="block h-3 w-3 rounded-full bg-text-muted" />
+            </div>
+          </div>
+          <p className="hidden pt-4 text-xs text-text-muted xl:block">v1.6.0</p>
+        </div>
+
+        <svg
+          className="pointer-events-none absolute bottom-0 left-0 h-44 w-full opacity-10"
+          viewBox="0 0 188 176"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M-30 86C18 38 56 38 92 74C128 110 160 112 218 54V176H-30V86Z"
+            fill="#3B6DF6"
+          />
+          <path
+            d="M-20 128C26 92 58 92 96 124C134 156 166 154 208 118"
+            stroke="#3B6DF6"
+            strokeWidth="20"
+            strokeLinecap="round"
+          />
+        </svg>
+      </aside>
+
+      <nav className="fixed bottom-0 left-0 right-0 z-50 grid h-16 grid-cols-3 border-t border-border bg-sidebar px-4 lg:hidden" aria-label="Mobile navigation">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.label}
+              className={`flex flex-col items-center justify-center gap-1 text-[10px] ${
+                item.active ? "text-primary" : "text-text-secondary"
+              }`}
+            >
+              <Icon size={20} />
+              <span>{item.label}</span>
+            </div>
+          );
+        })}
+      </nav>
+    </>
+  );
+}

@@ -7,18 +7,55 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
 *.local
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+.secrets/
+secrets/
+credentials.json
+service-account*.json
+*.secret
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+
+# Local data and test artifacts
+*.db
+*.sqlite
+*.sqlite3
+coverage/
+playwright-report/
+test-results/
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
+*.code-workspace
+
+# Operating system files
 .DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE and OS generated files
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+.plan.md

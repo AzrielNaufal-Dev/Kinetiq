@@ -1,50 +1,109 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
 @import "tailwindcss";
 
 @theme {
+  /* Font */
+  --font-sans: "Inter", sans-serif;
+
   /* Background */
-  --bg-primary: #0F1424;
-  --bg-sidebar: #151D33;
-  --bg-card: #1B2540;
-  --bg-card-hover: #222E4B;
-  --bg-input: #202B46;
+  --color-background: #0F1424;
+  --color-sidebar: #151D33;
+  --color-surface: #1B2540;
+  --color-surface-hover: #222E4B;
+  --color-input: #202B46;
 
   /* Border */
-  --border-color: #2B3857;
+  --color-border: #2B3857;
 
   /* Text */
-  --text-primary: #F1F5F9;
-  --text-secondary: #A5B4CF;
-  --text-muted: #71809F;
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #A5B4CF;
+  --color-text-muted: #71809F;
 
   /* Accent */
-  --primary: #3B6DF6;
-  --purple: #8057F5;
+  --color-primary: #3B6DF6;
+  --color-purple: #8057F5;
 
   /* Status */
-  --success: #22C58B;
-  --warning: #F59E0B;
-  --danger: #F0445E;
-  --info: #22C5DD;
+  --color-success: #22C58B;
+  --color-warning: #F59E0B;
+  --color-danger: #F0445E;
+  --color-info: #22C5DD;
 
   /* Priority backgrounds */
-  --priority-high-bg: #4B2433;
-  --priority-medium-bg: #49371F;
-  --priority-low-bg: #193E38;
+  --color-priority-high: #4B2433;
+  --color-priority-medium: #49371F;
+  --color-priority-low: #193E38;
 
-  /* Radius */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  /* Custom radius */
+  --radius-card: 16px;
+  --radius-control: 12px;
+}
 
-  /* Spacing */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
+/* Global styles */
 
-  /* Typography */
-  --font-main: 'Inter', sans-serif;
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-sans antialiased;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+  }
+
+  * {
+    @apply border-border;
+  }
+}
+
+@layer components {
+  .stat-card {
+    @apply relative flex h-[128px] items-center gap-5 overflow-hidden rounded-card border border-border/40 bg-surface px-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-border/80;
+  }
+
+  .chart-line {
+    @apply pointer-events-none absolute bottom-2 right-3 h-14 w-32 opacity-20;
+  }
+
+  .chart-line-blue {
+    stroke: #3b6df6;
+  }
+
+  .chart-line-cyan {
+    stroke: #22c5dd;
+  }
+
+  .chart-line-orange {
+    stroke: #f59e0b;
+  }
+
+  .chart-line path {
+    stroke-width: 2;
+  }
+}
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: enter-up 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter {
+    animation: none;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
 }
