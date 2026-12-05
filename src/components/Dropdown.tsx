@@ -1,0 +1,109 @@
+import { ChevronDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+export type DropdownOption = {
+  label: string;
+  value: string;
+  dotClassName?: string;
+};
+
+type DropdownProps = {
+  options: DropdownOption[];
+  defaultValue: string;
+  ariaLabel: string;
+  label?: string;
+  className?: string;
+  compact?: boolean;
+};
+
+export default function Dropdown({
+  options,
+  defaultValue,
+  ariaLabel,
+  label,
+  className = "",
+  compact = false,
+}: DropdownProps) {
+  const [selectedValue, setSelectedValue] = useState(defaultValue);
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const selectedOption = options.find((option) => option.value === selectedValue);
+
+  useEffect(() => {
+    function handlePointerDown(event: PointerEvent) {
+      if (event.target instanceof Node && !dropdownRef.current?.contains(event.target)) {
+        setIsOpen(false);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  return (
+    <div ref={dropdownRef} className={`relative ${className}`}>
+      <button
+        type="button"
+        aria-label={ariaLabel}
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((open) => !open)}
+        className={`flex w-full items-center gap-2 rounded-control border border-border/50 bg-input px-3 text-xs text-text-secondary transition-all duration-300 hover:border-primary/50 ${
+          compact ? "h-9" : "h-12"
+        }`}
+      >
+        {label && <span className="shrink-0">{label}</span>}
+        <span className="flex min-w-0 flex-1 items-center gap-1.5 font-medium text-text-primary">
+          {selectedOption?.dotClassName && (
+            <span className={`h-2 w-2 shrink-0 rounded-full ${selectedOption.dotClassName}`} />
+          )}
+          <span className="truncate">{selectedOption?.label ?? selectedValue}</span>
+        </span>
+        <ChevronDown
+          size={15}
+          className={`shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {isOpen && (
+        <div
+          role="listbox"
+          aria-label={ariaLabel}
+          className="dropdown-menu-enter absolute right-0 top-full z-50 mt-2 max-h-64 min-w-full max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-border bg-surface p-1.5 shadow-xl shadow-black/30"
+        >
+          {options.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              role="option"
+              aria-selected={selectedValue === option.value}
+              onClick={() => {
+                setSelectedValue(option.value);
+                setIsOpen(false);
+              }}
+              className={`flex w-full items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-left text-xs transition-colors duration-200 hover:bg-surface-hover ${
+                selectedValue === option.value ? "text-text-primary" : "text-text-secondary"
+              }`}
+            >
+              {option.dotClassName && (
+                <span className={`h-2 w-2 shrink-0 rounded-full ${option.dotClassName}`} />
+              )}
+              {option.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

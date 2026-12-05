@@ -12,7 +12,7 @@ export default function TaskList() {
   ];
 
   return (
-    <section className="mt-8 animate-enter [animation-delay:320ms]">
+    <section className="relative z-20 mt-8 animate-enter [animation-delay:320ms]">
       <TaskFilter />
       <div className="mt-4 flex flex-col gap-3">
         {tasks.map((task) => (

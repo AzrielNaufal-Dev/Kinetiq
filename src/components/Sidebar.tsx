@@ -45,7 +45,7 @@ export default function Sidebar() {
               <span className="block h-3 w-3 rounded-full bg-text-muted" />
             </div>
           </div>
-          <p className="hidden pt-4 text-xs text-text-muted xl:block">v1.6.0</p>
+          <p className="hidden pt-4 text-xs text-text-muted xl:block">v1.7</p>
         </div>
 
         <svg

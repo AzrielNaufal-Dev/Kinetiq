@@ -56,7 +56,7 @@ function App() {
           </article>
           </section>
 
-          <section className="mt-8 animate-enter [animation-delay:240ms]">
+          <section className="relative z-30 mt-8 animate-enter [animation-delay:240ms]">
             <div className="mb-4 flex items-center gap-3 text-base font-medium">
               <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-white shadow-lg shadow-primary/20">
                 <Plus size={18} strokeWidth={2.5} />
