@@ -77,6 +77,15 @@
     @apply relative flex h-[128px] items-center gap-5 overflow-hidden rounded-card border border-border/40 bg-surface px-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-border/80;
   }
 
+  .completed-task-card {
+    @apply border-border/60 bg-surface-hover/80;
+  }
+
+  :root[data-theme="dark"] .completed-task-card {
+    background-color: rgba(7, 13, 25, 0.75);
+    border-color: rgba(30, 41, 59, 0.6);
+  }
+
   .chart-line {
     @apply pointer-events-none absolute bottom-2 right-3 h-14 w-32 opacity-20;
   }

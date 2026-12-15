@@ -1,39 +1,59 @@
 import { Home, ListTodo, Moon, Sun } from "lucide-react";
-import logo from "../assets/Kinetiq_logo.png";
-import { useTheme } from "../contexts/useTheme";
+import { NavLink } from "react-router-dom";
+import logo from "../../assets/Kinetiq_logo.png";
+import { useTheme } from "../../contexts/useTheme";
 
 export default function Sidebar() {
   const { theme, toggleTheme } = useTheme();
   const isLight = theme === "light";
   const navItems = [
-    { label: "Dashboard", icon: Home, active: true },
-    { label: "Tasks", icon: ListTodo, active: false },
+    { label: "Dashboard", icon: Home, to: "/", end: true },
+    { label: "Tasks", icon: ListTodo, to: "/tasks", end: false },
   ];
 
   return (
     <>
-      <aside className="sticky top-0 hidden h-screen overflow-hidden border-r border-border/70 bg-sidebar lg:flex lg:flex-col lg:p-4 xl:p-5">
+      <aside className="sticky top-0 hidden h-screen overflow-hidden border-r border-border/70 bg-sidebar md:flex md:flex-col md:p-4 xl:p-5">
         <div className="relative z-10 flex h-14 items-center justify-center gap-3 xl:justify-start">
-          <img src={logo} alt="Kinetiq" className="h-10 w-10 shrink-0 rounded-lg object-contain scale-[400%]" />
+          <img
+            src={logo}
+            alt="Kinetiq"
+            className="h-10 w-10 shrink-0 scale-[400%] rounded-lg object-contain"
+          />
           <div className="hidden min-w-0 xl:block">
-            <p className="whitespace-nowrap text-lg font-bold leading-tight">inetiq</p>
-            <p className="mt-1 whitespace-nowrap text-[10px] leading-none text-text-secondary">Plan · Focus · Achieve</p>
+            <p className="whitespace-nowrap text-lg font-bold leading-tight">
+              inetiq
+            </p>
+            <p className="mt-1 whitespace-nowrap text-[10px] leading-none text-text-secondary">
+              Plan · Focus · Achieve
+            </p>
           </div>
         </div>
 
-        <nav className="relative z-10 mt-8 space-y-2" aria-label="Primary navigation">
+        <nav
+          className="relative z-10 mt-8 space-y-2"
+          aria-label="Primary navigation"
+        >
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
-              <button
+              <NavLink
                 key={item.label}
-                className={`flex h-12 w-35 items-center justify-center rounded-lg text-sm transition-all duration-300 cursor-pointer hover:bg-surface-hover xl:justify-start xl:px-3 ${
-                  item.active ? "bg-primary text-white" : "text-text-secondary"
-                }`}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `flex h-12 w-full items-center justify-center rounded-lg text-sm transition-all duration-300 xl:justify-start xl:px-3 ${
+                    isActive
+                      ? "bg-primary text-white"
+                      : isLight
+                        ? "text-text-secondary hover:bg-[#e2e8f0] hover:text-[#0f172a]"
+                        : "text-text-secondary hover:bg-surface-hover"
+                  }`
+                }
               >
                 <Icon size={18} />
                 <span className="hidden xl:ml-3 xl:block">{item.label}</span>
-              </button>
+              </NavLink>
             );
           })}
         </nav>
@@ -70,7 +90,7 @@ export default function Sidebar() {
               />
             </div>
           </button>
-          <p className="hidden pt-4 text-xs text-text-muted xl:block">v1.7</p>
+          <p className="hidden pt-4 text-xs text-text-muted xl:block">v2.1</p>
         </div>
 
         <svg
@@ -92,19 +112,26 @@ export default function Sidebar() {
         </svg>
       </aside>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-50 grid h-16 grid-cols-3 border-t border-border bg-sidebar px-4 lg:hidden" aria-label="Mobile navigation">
+      <nav
+        className="fixed right-0 bottom-0 left-0 z-50 grid h-16 grid-cols-3 border-t border-border bg-sidebar px-4 md:hidden"
+        aria-label="Mobile navigation"
+      >
         {navItems.map((item) => {
           const Icon = item.icon;
           return (
-            <div
+            <NavLink
               key={item.label}
-              className={`flex flex-col items-center justify-center gap-1 text-[10px] ${
-                item.active ? "text-primary" : "text-text-secondary"
-              }`}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center gap-1 text-[10px] ${
+                  isActive ? "text-primary" : "text-text-secondary"
+                }`
+              }
             >
               <Icon size={20} />
               <span>{item.label}</span>
-            </div>
+            </NavLink>
           );
         })}
         <button

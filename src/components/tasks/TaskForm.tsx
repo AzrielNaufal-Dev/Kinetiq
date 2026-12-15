@@ -1,8 +1,10 @@
 import { PenLine, Plus } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { useTodos } from "../contexts/useTodos";
-import type { TodoPriority } from "../reducers/taskReducer";
-import Dropdown, { type DropdownOption } from "./Dropdown";
+import { useTodos } from "../../contexts/useTodos";
+import type { TodoPriority } from "../../reducers/taskReducer";
+import Dropdown, {
+  type DropdownOption,
+} from "../Dropdown";
 
 const priorityOptions: DropdownOption<TodoPriority>[] = [
   { label: "Low", value: "Low", dotClassName: "bg-success" },
@@ -10,7 +12,11 @@ const priorityOptions: DropdownOption<TodoPriority>[] = [
   { label: "High", value: "High", dotClassName: "bg-danger" },
 ];
 
-export default function TaskForm() {
+type TaskFormProps = {
+  onSubmitted?: () => void;
+};
+
+export default function TaskForm({ onSubmitted }: TaskFormProps) {
   const { dispatch } = useTodos();
   const [title, setTitle] = useState("");
   const [priority, setPriority] = useState<TodoPriority>("Medium");
@@ -33,7 +39,10 @@ export default function TaskForm() {
         priority,
       },
     });
+    setTitle("");
+    setPriority("Medium");
     setError("");
+    onSubmitted?.();
   }
 
   return (
@@ -69,7 +78,7 @@ export default function TaskForm() {
           defaultValue="Medium"
           value={priority}
           onValueChange={setPriority}
-          className="xl:w-42 sm:w-40 sm:flex-none "
+          className="sm:w-40 sm:flex-none xl:w-42"
         />
         <button
           type="submit"

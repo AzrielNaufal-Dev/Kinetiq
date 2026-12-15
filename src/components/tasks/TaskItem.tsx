@@ -6,17 +6,12 @@ import {
   Trash2,
 } from "lucide-react";
 import { useState, type FormEvent, type KeyboardEvent } from "react";
-import { useTodos } from "../contexts/useTodos";
-import type { TodoPriority } from "../reducers/taskReducer";
-import Dropdown, { type DropdownOption } from "./Dropdown";
-
-type TaskItemProps = {
-  id: string;
-  title: string;
-  priority: TodoPriority;
-  date: string;
-  completed?: boolean;
-};
+import { useTodos } from "../../contexts/useTodos";
+import type { Todo, TodoPriority } from "../../reducers/taskReducer";
+import { formatTaskDate } from "../../utils/taskUtils";
+import Dropdown, {
+  type DropdownOption,
+} from "../Dropdown";
 
 const priorityOptions: DropdownOption<TodoPriority>[] = [
   { label: "Low", value: "Low", dotClassName: "bg-success" },
@@ -24,34 +19,32 @@ const priorityOptions: DropdownOption<TodoPriority>[] = [
   { label: "High", value: "High", dotClassName: "bg-danger" },
 ];
 
-export default function TaskItem({
-  id,
-  title,
-  priority,
-  date,
-  completed = false,
-}: TaskItemProps) {
+type TaskItemProps = {
+  todo: Todo;
+};
+
+export default function TaskItem({ todo }: TaskItemProps) {
   const { dispatch } = useTodos();
   const [isEditing, setIsEditing] = useState(false);
-  const [editTitle, setEditTitle] = useState(title);
+  const [editTitle, setEditTitle] = useState(todo.text);
   const [editPriority, setEditPriority] =
-    useState<TodoPriority>(priority);
+    useState<TodoPriority>(todo.priority);
   const [editError, setEditError] = useState("");
   const priorityStyle = {
     Low: "bg-success/15 text-success",
     Medium: "bg-warning/20 text-warning",
     High: "bg-danger/20 text-danger",
-  }[priority];
+  }[todo.priority];
 
   const dotStyle = {
     Low: "bg-success",
     Medium: "bg-warning",
     High: "bg-danger",
-  }[priority];
+  }[todo.priority];
 
   function beginEdit() {
-    setEditTitle(title);
-    setEditPriority(priority);
+    setEditTitle(todo.text);
+    setEditPriority(todo.priority);
     setEditError("");
     setIsEditing(true);
   }
@@ -73,7 +66,7 @@ export default function TaskItem({
     dispatch({
       type: "EDIT_TASK",
       payload: {
-        id,
+        id: todo.id,
         text: trimmedTitle,
         priority: editPriority,
       },
@@ -92,25 +85,29 @@ export default function TaskItem({
   return (
     <article
       className={`group flex min-h-17 items-center gap-4 rounded-xl border p-4 transition-all duration-300 ${
-        completed
-          ? "border-border/60 bg-surface-hover/80"
+        todo.completed
+          ? "completed-task-card"
           : "border-border/80 bg-surface hover:border-primary/40 hover:bg-surface-hover/90"
       }`}
     >
       <button
         type="button"
         aria-label={
-          completed ? `Tandai "${title}" sebagai aktif` : `Selesaikan "${title}"`
+          todo.completed
+            ? `Tandai "${todo.text}" sebagai aktif`
+            : `Selesaikan "${todo.text}"`
         }
-        aria-pressed={completed}
-        onClick={() => dispatch({ type: "TOGGLE_TASK", payload: { id } })}
+        aria-pressed={todo.completed}
+        onClick={() =>
+          dispatch({ type: "TOGGLE_TASK", payload: { id: todo.id } })
+        }
         className={`flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition-all duration-300 ${
-          completed
+          todo.completed
             ? "bg-success text-white hover:bg-success/80"
             : "border-2 border-text-muted/80 text-transparent hover:border-primary"
         }`}
       >
-        {completed ? (
+        {todo.completed ? (
           <Check size={15} strokeWidth={3} />
         ) : (
           <Circle size={16} />
@@ -138,16 +135,14 @@ export default function TaskItem({
             <Dropdown
               ariaLabel="Ubah prioritas"
               options={priorityOptions}
-              defaultValue={priority}
+              defaultValue={todo.priority}
               value={editPriority}
               onValueChange={setEditPriority}
               compact
               className="w-full sm:w-36"
             />
           </div>
-          {editError && (
-            <p className="text-xs text-danger">{editError}</p>
-          )}
+          {editError && <p className="text-xs text-danger">{editError}</p>}
           <div className="flex gap-2">
             <button
               type="submit"
@@ -167,31 +162,33 @@ export default function TaskItem({
       ) : (
         <p
           className={`min-w-0 flex-1 truncate text-sm ${
-            completed
+            todo.completed
               ? "text-text-muted line-through"
               : "text-text-primary"
           }`}
         >
-          {title}
+          {todo.text}
         </p>
       )}
 
       {!isEditing && (
-        <div className={`hidden h-7 items-center gap-1.5 rounded-full px-3 text-xs sm:flex ${priorityStyle}`}>
+        <div
+          className={`hidden h-7 items-center gap-1.5 rounded-full px-3 text-xs sm:flex ${priorityStyle}`}
+        >
           <span className={`h-2 w-2 rounded-full ${dotStyle}`} />
-          {priority}
+          {todo.priority}
         </div>
       )}
 
       <div className="hidden min-w-23 items-center gap-2 text-xs text-text-secondary md:flex">
         <CalendarDays size={15} />
-        {date}
+        {formatTaskDate(todo.createdAt)}
       </div>
 
       {!isEditing && (
         <button
           type="button"
-          aria-label={`Edit "${title}"`}
+          aria-label={`Edit "${todo.text}"`}
           onClick={beginEdit}
           className="shrink-0 cursor-pointer text-text-muted transition-all duration-300 hover:text-primary"
         >
@@ -202,9 +199,9 @@ export default function TaskItem({
       {!isEditing && (
         <button
           type="button"
-          aria-label={`Hapus "${title}"`}
+          aria-label={`Hapus "${todo.text}"`}
           onClick={() =>
-            dispatch({ type: "DELETE_TASK", payload: { id } })
+            dispatch({ type: "DELETE_TASK", payload: { id: todo.id } })
           }
           className="shrink-0 cursor-pointer text-text-muted transition-all duration-300 hover:text-danger"
         >
