@@ -58,7 +58,7 @@ export default function TaskList() {
       <TaskFilter />
       <div className="mt-4 flex flex-col gap-3">
         {visibleTodos.length === 0 ? (
-          <div className="rounded-xl border border-slate-700/80 bg-surface p-6 text-center">
+          <div className="rounded-xl border border-border/80 bg-surface p-6 text-center">
             <p className="font-medium text-text-primary">
               {state.todos.length === 0
                 ? "Belum ada task"

@@ -22,7 +22,7 @@ export default function RightPanel() {
 
   return (
     <aside className="border-t border-border/60 bg-background px-6 pt-8 pb-24 md:px-8 xl:border-t-0 xl:border-l xl:px-5 xl:pb-8">
-      <section className="animate-enter mt-4 rounded-xl border border-slate-700/80 bg-[#1e293b] p-4 [animation-delay:280ms]">
+      <section className="animate-enter mt-4 rounded-xl border border-border/80 bg-surface p-4 [animation-delay:280ms]">
         <h2 className="flex items-center gap-2 text-sm font-semibold">
           <span className="grid h-7 w-7 place-items-center rounded-md bg-surface text-xs text-text-secondary">
             ⚑

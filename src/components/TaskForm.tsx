@@ -39,7 +39,7 @@ export default function TaskForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative flex flex-col gap-3 rounded-xl border border-slate-700/80 bg-surface p-4 sm:flex-row sm:items-center"
+      className="relative flex flex-col gap-3 rounded-xl border border-border/80 bg-surface p-4 sm:flex-row sm:items-center"
     >
       <div className="min-w-0 flex-1">
         <input

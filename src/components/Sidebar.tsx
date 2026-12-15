@@ -1,7 +1,10 @@
-import { Home, ListTodo, Sun } from "lucide-react";
+import { Home, ListTodo, Moon, Sun } from "lucide-react";
 import logo from "../assets/Kinetiq_logo.png";
+import { useTheme } from "../contexts/useTheme";
 
 export default function Sidebar() {
+  const { theme, toggleTheme } = useTheme();
+  const isLight = theme === "light";
   const navItems = [
     { label: "Dashboard", icon: Home, active: true },
     { label: "Tasks", icon: ListTodo, active: false },
@@ -36,15 +39,37 @@ export default function Sidebar() {
         </nav>
 
         <div className="relative z-10 mt-auto">
-          <div className="flex h-12 items-center justify-center rounded-lg border border-border/50 text-sm text-text-secondary transition-all duration-300 hover:bg-surface-hover xl:justify-between xl:px-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={
+              isLight ? "Aktifkan Dark Mode" : "Aktifkan Light Mode"
+            }
+            aria-pressed={isLight}
+            className="flex h-12 w-full cursor-pointer items-center justify-center rounded-lg border border-border/50 text-sm text-text-secondary transition-all duration-300 hover:bg-surface-hover xl:justify-between xl:px-3"
+          >
             <div className="flex items-center gap-2">
-              <Sun size={17} className="text-text-secondary" />
-              <span className="hidden xl:inline">Light Mode</span>
+              {isLight ? (
+                <Moon size={17} className="text-text-secondary" />
+              ) : (
+                <Sun size={17} className="text-text-secondary" />
+              )}
+              <span className="hidden xl:inline">
+                {isLight ? "Dark Mode" : "Light Mode"}
+              </span>
             </div>
-            <div className="hidden h-5 w-9 rounded-full bg-border p-1 xl:block">
-              <span className="block h-3 w-3 rounded-full bg-text-muted" />
+            <div
+              className={`hidden h-5 w-9 rounded-full p-1 transition-colors duration-300 xl:block ${
+                isLight ? "bg-primary" : "bg-border"
+              }`}
+            >
+              <span
+                className={`block h-3 w-3 rounded-full bg-white transition-transform duration-300 ${
+                  isLight ? "translate-x-4" : "translate-x-0"
+                }`}
+              />
             </div>
-          </div>
+          </button>
           <p className="hidden pt-4 text-xs text-text-muted xl:block">v1.7</p>
         </div>
 
@@ -82,6 +107,15 @@ export default function Sidebar() {
             </div>
           );
         })}
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={isLight ? "Aktifkan Dark Mode" : "Aktifkan Light Mode"}
+          className="flex cursor-pointer flex-col items-center justify-center gap-1 text-[10px] text-text-secondary"
+        >
+          {isLight ? <Moon size={20} /> : <Sun size={20} />}
+          <span>{isLight ? "Dark Mode" : "Light Mode"}</span>
+        </button>
       </nav>
     </>
   );

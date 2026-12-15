@@ -42,6 +42,21 @@
   --radius-control: 12px;
 }
 
+:root[data-theme="light"] {
+  --color-background: #F4F7FB;
+  --color-sidebar: #EDF3F8;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #E8EEF5;
+  --color-input: #F8FAFC;
+  --color-border: #D4DEE9;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748B;
+  --color-priority-high: #FDE2E7;
+  --color-priority-medium: #FEF3C7;
+  --color-priority-low: #D1FAE5;
+}
+
 /* Global styles */
 
 @layer base {
