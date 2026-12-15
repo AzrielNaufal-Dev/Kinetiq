@@ -12,7 +12,7 @@ export default function Sidebar() {
 
   return (
     <>
-      <aside className="relative hidden min-h-screen overflow-hidden border-r border-border/70 bg-sidebar lg:flex lg:flex-col lg:p-4 xl:p-5">
+      <aside className="sticky top-0 hidden h-screen overflow-hidden border-r border-border/70 bg-sidebar lg:flex lg:flex-col lg:p-4 xl:p-5">
         <div className="relative z-10 flex h-14 items-center justify-center gap-3 xl:justify-start">
           <img src={logo} alt="Kinetiq" className="h-10 w-10 shrink-0 rounded-lg object-contain scale-[400%]" />
           <div className="hidden min-w-0 xl:block">
