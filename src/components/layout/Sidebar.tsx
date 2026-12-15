@@ -113,7 +113,7 @@ export default function Sidebar() {
       </aside>
 
       <nav
-        className="fixed right-0 bottom-0 left-0 z-50 grid h-16 grid-cols-3 border-t border-border bg-sidebar px-4 md:hidden"
+        className="fixed right-0 bottom-0 left-0 z-50 grid h-[calc(4rem+env(safe-area-inset-bottom))] grid-cols-3 border-t border-border bg-sidebar px-4 pb-[env(safe-area-inset-bottom)] md:hidden"
         aria-label="Mobile navigation"
       >
         {navItems.map((item) => {

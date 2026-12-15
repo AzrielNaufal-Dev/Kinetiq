@@ -51,24 +51,29 @@ export default function TaskForm({ onSubmitted }: TaskFormProps) {
       className="relative flex flex-col gap-3 rounded-xl border border-border/80 bg-surface p-4 sm:flex-row sm:items-center"
     >
       <div className="min-w-0 flex-1">
-        <input
-          value={title}
-          onChange={(event) => {
-            setTitle(event.target.value);
-            if (error) setError("");
-          }}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? "task-title-error" : undefined}
-          className="h-12 w-full items-center rounded-control border border-border/50 bg-input pl-9 text-text-secondary transition-all duration-300 hover:border-primary/50"
-          placeholder="Masukkan judul tugas..."
-        />
+        <div className="relative">
+          <input
+            value={title}
+            onChange={(event) => {
+              setTitle(event.target.value);
+              if (error) setError("");
+            }}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? "task-title-error" : undefined}
+            className="h-12 w-full items-center rounded-control border border-border/50 bg-input pl-9 text-text-secondary transition-all duration-300 hover:border-primary/50"
+            placeholder="Masukkan judul tugas..."
+          />
+          <PenLine
+            size={17}
+            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-text-muted"
+          />
+        </div>
         {error && (
           <p id="task-title-error" className="mt-2 text-xs text-danger">
             {error}
           </p>
         )}
       </div>
-      <PenLine size={17} className="absolute top-[40%] left-7" />
 
       <div className="flex items-center gap-3">
         <Dropdown
