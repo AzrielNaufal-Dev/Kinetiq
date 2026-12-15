@@ -1,6 +1,11 @@
 import Dropdown, { type DropdownOption } from "./Dropdown";
+import { useTodos } from "../contexts/useTodos";
+import type {
+  TodoSortOption,
+  TodoStatus,
+} from "../contexts/TodoContext";
 
-const sortOptions: DropdownOption[] = [
+const sortOptions: DropdownOption<TodoSortOption>[] = [
   { label: "Newest", value: "Newest" },
   { label: "Oldest", value: "Oldest" },
   { label: "Priority: High - Low", value: "Priority: High - Low" },
@@ -10,10 +15,13 @@ const sortOptions: DropdownOption[] = [
 ];
 
 export default function TaskFilter() {
-  const filters = [
-    { label: "All", count: 8, active: true },
-    { label: "Active", count: 5, active: false },
-    { label: "Completed", count: 3, active: false },
+  const { state, status, setStatus, sortBy, setSortBy } = useTodos();
+  const completedCount = state.todos.filter((todo) => todo.completed).length;
+  const activeCount = state.todos.length - completedCount;
+  const filters: Array<{ label: TodoStatus; count: number }> = [
+    { label: "All", count: state.todos.length },
+    { label: "Active", count: activeCount },
+    { label: "Completed", count: completedCount },
   ];
 
   return (
@@ -23,10 +31,17 @@ export default function TaskFilter() {
           <div
             key={filter.label}
             className={`flex h-9 items-center gap-2 rounded-[9px] text-sm transition-all duration-300 ${
-              filter.active ? "bg-primary font-semibold text-white" : "text-text-secondary hover:bg-surface-hover"
+              status === filter.label
+                ? "bg-primary font-semibold text-white"
+                : "text-text-secondary hover:bg-surface-hover"
             }`}
           >
-            <button className="cursor-pointer flex gap-2 px-3 py-1">
+            <button
+              type="button"
+              aria-pressed={status === filter.label}
+              onClick={() => setStatus(filter.label)}
+              className="flex cursor-pointer gap-2 px-3 py-1"
+            >
               {filter.label}
               <span>{filter.count}</span>  
             </button>
@@ -40,6 +55,8 @@ export default function TaskFilter() {
           ariaLabel="Urutkan tugas"
           options={sortOptions}
           defaultValue="Newest"
+          value={sortBy}
+          onValueChange={setSortBy}
           compact
           className="w-[min(170px,calc(100vw-8rem))]"
         />

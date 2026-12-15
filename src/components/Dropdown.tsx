@@ -1,33 +1,38 @@
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-export type DropdownOption = {
+export type DropdownOption<T extends string = string> = {
   label: string;
-  value: string;
+  value: T;
   dotClassName?: string;
 };
 
-type DropdownProps = {
-  options: DropdownOption[];
-  defaultValue: string;
+type DropdownProps<T extends string> = {
+  options: DropdownOption<T>[];
+  defaultValue: T;
   ariaLabel: string;
   label?: string;
   className?: string;
   compact?: boolean;
+  value?: T;
+  onValueChange?: (value: T) => void;
 };
 
-export default function Dropdown({
+export default function Dropdown<T extends string>({
   options,
   defaultValue,
   ariaLabel,
   label,
   className = "",
   compact = false,
-}: DropdownProps) {
+  value,
+  onValueChange,
+}: DropdownProps<T>) {
   const [selectedValue, setSelectedValue] = useState(defaultValue);
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const selectedOption = options.find((option) => option.value === selectedValue);
+  const currentValue = value ?? selectedValue;
+  const selectedOption = options.find((option) => option.value === currentValue);
 
   useEffect(() => {
     function handlePointerDown(event: PointerEvent) {
@@ -68,7 +73,7 @@ export default function Dropdown({
           {selectedOption?.dotClassName && (
             <span className={`h-2 w-2 shrink-0 rounded-full ${selectedOption.dotClassName}`} />
           )}
-          <span className="truncate">{selectedOption?.label ?? selectedValue}</span>
+          <span className="truncate">{selectedOption?.label ?? currentValue}</span>
         </span>
         <ChevronDown
           size={15}
@@ -87,13 +92,14 @@ export default function Dropdown({
               key={option.value}
               type="button"
               role="option"
-              aria-selected={selectedValue === option.value}
+              aria-selected={currentValue === option.value}
               onClick={() => {
                 setSelectedValue(option.value);
+                onValueChange?.(option.value);
                 setIsOpen(false);
               }}
               className={`flex w-full items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-left text-xs transition-colors duration-200 hover:bg-surface-hover ${
-                selectedValue === option.value ? "text-text-primary" : "text-text-secondary"
+                currentValue === option.value ? "text-text-primary" : "text-text-secondary"
               }`}
             >
               {option.dotClassName && (

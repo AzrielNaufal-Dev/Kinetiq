@@ -1,8 +1,11 @@
+export type TodoPriority = "Low" | "Medium" | "High";
+
 export type Todo = {
   id: string;
   text: string;
-  priority: string;
+  priority: TodoPriority;
   completed: boolean;
+  createdAt: string;
 };
 
 export type TodoState = {
@@ -10,51 +13,61 @@ export type TodoState = {
 };
 
 export type TodoAction =
-  | { type: "ADD_TASK"; playload: string }
-  | { type: "EDIT_TASK"; playload: string }
-  | { type: "DELETE_TASK"; playload: string }
-  | { type: "TOGGLE_TASK"; playload: string }
-  | { type: "DELETE_ALL"; playload: string };
+  | {
+      type: "ADD_TASK";
+      payload: Pick<Todo, "id" | "text" | "priority">;
+    }
+  | {
+      type: "EDIT_TASK";
+      payload: Pick<Todo, "id"> & Partial<Pick<Todo, "text" | "priority">>;
+    }
+  | { type: "DELETE_TASK"; payload: { id: string } }
+  | { type: "TOGGLE_TASK"; payload: { id: string } }
+  | { type: "DELETE_ALL" };
 
 export const initialState: TodoState = {
   todos: [],
 };
 
-export const useReduder = (state: TodoState, action: TodoAction) => {
+export function taskReducer(state: TodoState, action: TodoAction): TodoState {
   switch (action.type) {
     case "ADD_TASK": {
       const newTodo: Todo = {
-        id: Date.now().toString(),
-        text: action.playload,
-        priority: action.playload,
+        ...action.payload,
         completed: false,
+        createdAt: new Date().toISOString(),
       };
       return { ...state, todos: [...state.todos, newTodo] };
     }
 
     case "EDIT_TASK":
-      return {};
+      return {
+        ...state,
+        todos: state.todos.map((todo) =>
+          todo.id === action.payload.id ? { ...todo, ...action.payload } : todo,
+        ),
+      };
 
     case "DELETE_TASK":
       return {
         ...state,
-        todos: state.todos.filter((todo) => todo.id !== action.playload),
+        todos: state.todos.filter((todo) => todo.id !== action.payload.id),
       };
 
     case "TOGGLE_TASK":
       return {
         ...state,
         todos: state.todos.map((todo) =>
-          todo.id === action.playload
+          todo.id === action.payload.id
             ? { ...todo, completed: !todo.completed }
             : todo,
         ),
       };
 
     case "DELETE_ALL":
-      return {};
+      return { ...state, todos: [] };
 
     default:
-      return state.todos;
+      return state;
   }
-};
+}

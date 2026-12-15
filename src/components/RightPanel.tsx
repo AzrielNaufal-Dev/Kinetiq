@@ -1,8 +1,23 @@
+import { useTodos } from "../contexts/useTodos";
+
 export default function RightPanel() {
+  const { state } = useTodos();
   const priorities = [
-    { label: "High", count: 2, color: "bg-danger" },
-    { label: "Medium", count: 3, color: "bg-warning" },
-    { label: "Low", count: 3, color: "bg-success" },
+    {
+      label: "High",
+      count: state.todos.filter((todo) => todo.priority === "High").length,
+      color: "bg-danger",
+    },
+    {
+      label: "Medium",
+      count: state.todos.filter((todo) => todo.priority === "Medium").length,
+      color: "bg-warning",
+    },
+    {
+      label: "Low",
+      count: state.todos.filter((todo) => todo.priority === "Low").length,
+      color: "bg-success",
+    },
   ];
 
   return (
