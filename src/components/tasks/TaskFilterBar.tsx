@@ -5,17 +5,31 @@ import {
   type TodoStatus,
 } from "../../contexts/TodoContext";
 import { useTodos } from "../../contexts/useTodos";
-import Dropdown, {
-  type DropdownOption,
-} from "../Dropdown";
+import Dropdown, { type DropdownOption } from "../Dropdown";
 
 const sortOptions: DropdownOption<TodoSortOption>[] = [
   { label: "Newest", value: "Newest" },
   { label: "Oldest", value: "Oldest" },
-  { label: "Priority: High - Low", value: "Priority: High - Low" },
-  { label: "Priority: Low - High", value: "Priority: Low - High" },
-  { label: "Title: A - Z", value: "Title: A - Z" },
-  { label: "Title: Z - A", value: "Title: Z - A" },
+  {
+    label: "Priority: High - Low",
+    selectedLabel: "High → Low",
+    value: "Priority: High - Low",
+  },
+  {
+    label: "Priority: Low - High",
+    selectedLabel: "Low → High",
+    value: "Priority: Low - High",
+  },
+  {
+    label: "Title: A - Z",
+    selectedLabel: "Title: A → Z",
+    value: "Title: A - Z",
+  },
+  {
+    label: "Title: Z - A",
+    selectedLabel: "Title: Z → A",
+    value: "Title: Z - A",
+  },
 ];
 
 const priorityOptions: DropdownOption<TodoPriorityFilter>[] = [
@@ -48,7 +62,7 @@ export default function TaskFilterBar({ onAddTask }: TaskFilterBarProps) {
   ];
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-border/80 bg-surface p-3 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col gap-3 rounded-xl border border-border/80 bg-surface p-3 xl:flex-row xl:items-center xl:justify-between">
       <div className="flex flex-wrap items-center gap-1">
         {filters.map((filter) => (
           <button
@@ -68,7 +82,7 @@ export default function TaskFilterBar({ onAddTask }: TaskFilterBarProps) {
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex w-full flex-wrap items-center gap-2 xl:w-auto xl:justify-end">
         <Dropdown
           ariaLabel="Filter prioritas"
           label="Priority:"
@@ -77,7 +91,7 @@ export default function TaskFilterBar({ onAddTask }: TaskFilterBarProps) {
           value={priorityFilter}
           onValueChange={setPriorityFilter}
           compact
-          className="w-36"
+          className="w-[min(100%,9rem)] shrink-0"
         />
         <Dropdown
           ariaLabel="Urutkan tugas"
@@ -87,7 +101,7 @@ export default function TaskFilterBar({ onAddTask }: TaskFilterBarProps) {
           value={sortBy}
           onValueChange={setSortBy}
           compact
-          className="w-[min(190px,calc(100vw-8rem))]"
+          className="w-[min(100%,15rem)] shrink-0"
         />
         <button
           type="button"

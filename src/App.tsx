@@ -10,7 +10,7 @@ import TasksPage from "./pages/TasksPage";
 
 function App() {
   return (
-    <BrowserRouter basename="{import.meta.env.BASE_URL}">
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route element={<MainLayout />}>
           <Route index element={<DashboardPage />} />
